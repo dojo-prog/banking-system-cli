@@ -6,10 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.security.auth.login.AccountNotFoundException;
-
 import com.doj0.enums.TransactionType;
-import com.doj0.exception.InsufficientFundsException;
+import com.doj0.exception.AccountNotFoundException;
 import com.doj0.model.BankAccount;
 import com.doj0.model.Transaction;
 
@@ -34,8 +32,22 @@ public class Bank {
 
         return newAcct;
     }
+
+    public BankAccount createAccount(String accountHolder, BigDecimal intialBalance) {
+        String accountNumber = generateAccountNumber();
+        
+        BankAccount newAcct = new BankAccount(
+            accountNumber,
+            accountHolder,
+            intialBalance
+        );
+
+        accounts.put(accountNumber, newAcct);
+
+        return newAcct;
+    }
     
-    public BankAccount findAccount(String accountNumber) throws AccountNotFoundException {
+    public BankAccount findAccount(String accountNumber) {
         BankAccount account = accounts.get(accountNumber);
 
         if (account == null) {
@@ -54,7 +66,7 @@ public class Bank {
     public void deposit(
         String accountNumber, 
         BigDecimal amount
-    ) throws AccountNotFoundException {
+    ) {
         BankAccount account = findAccount(accountNumber);
         
         account.deposit(amount);
@@ -65,7 +77,7 @@ public class Bank {
     public void withdraw(
         String accountNumber, 
         BigDecimal amount
-    ) throws AccountNotFoundException, InsufficientFundsException {
+    ) {
         BankAccount account = findAccount(accountNumber);
         
         account.withdraw(amount);
@@ -77,7 +89,7 @@ public class Bank {
         String fromAccountNumber, 
         String toAccountNubmer, 
         BigDecimal amount
-    ) throws AccountNotFoundException {
+    ) {
         BankAccount from = findAccount(fromAccountNumber);
         BankAccount to = findAccount(toAccountNubmer);
 
@@ -89,7 +101,7 @@ public class Bank {
 
     public List<Transaction> getAccountTransactionHistory(
         String accountNumber
-    ) throws AccountNotFoundException {
+    ) {
         BankAccount account = findAccount(accountNumber);
 
         return account.getTransactions();
