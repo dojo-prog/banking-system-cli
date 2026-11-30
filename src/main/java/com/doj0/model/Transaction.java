@@ -2,17 +2,18 @@ package com.doj0.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 import com.doj0.enums.TransactionType;
 
 public class Transaction {
-    private String transactionId; 
+    private UUID transactionId; 
     private TransactionType transactionType;
     private BigDecimal amount;
     private LocalDateTime timestamp;  
 
     public Transaction(
-        String transactionId, 
+        UUID transactionId, 
         TransactionType transactionType, 
         BigDecimal amount
     ) {
@@ -22,20 +23,20 @@ public class Transaction {
         timestamp = LocalDateTime.now();
     }
 
-    public String geTransactionId() {
-        return null;
+    public UUID geTransactionId() {
+        return transactionId;
     }
     
     public TransactionType getTransactionType() {
-        return null;
+        return transactionType;
     }
     
     public BigDecimal getAmount() {
-        return null;
+        return amount;
     }
     
     public LocalDateTime getTimeStamp() {
-        return null;
+        return timestamp;
     }
     
 }
