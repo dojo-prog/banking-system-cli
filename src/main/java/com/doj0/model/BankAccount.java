@@ -21,6 +21,13 @@ public class BankAccount {
         transactions = new ArrayList<>();
     }
 
+    public BankAccount(String accountNumber, String accountHolder, BigDecimal initialBalance) {
+        this.accountHolder = accountHolder;
+        this.accountNumber = accountNumber;
+        balance = initialBalance;
+        transactions = new ArrayList<>();
+    }
+
     public void deposit(BigDecimal amount) {
         balance = balance.add(amount);
     }
